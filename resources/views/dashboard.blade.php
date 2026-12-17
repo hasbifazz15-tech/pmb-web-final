@@ -1,3 +1,4 @@
+```blade
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -21,6 +22,8 @@
             position: fixed;
             color: white;
             padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
         }
 
         .sidebar a {
@@ -36,6 +39,15 @@
         .sidebar a.active {
             background: #2563eb;
             color: white;
+        }
+
+        .sidebar-logout {
+            margin-top: auto;
+        }
+
+        .sidebar-logout button {
+            padding: 12px 15px;
+            border-radius: 8px;
         }
 
         .main {
@@ -66,7 +78,8 @@
                 display: none;
             }
 
-            .sidebar a {
+            .sidebar a,
+            .sidebar-logout button {
                 text-align: center;
             }
 
@@ -125,6 +138,18 @@
         <span class="menu-text"> Cek Isi Excel</span>
     </a>
 
+    <!-- LOGOUT -->
+    <div class="sidebar-logout">
+        <hr>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="btn btn-danger w-100 text-start">
+                <i class="bi bi-box-arrow-right"></i>
+                <span class="menu-text"> Logout</span>
+            </button>
+        </form>
+    </div>
+
 </div>
 
 <div class="main">
@@ -138,7 +163,6 @@
         </div>
 
         <div class="d-flex align-items-center gap-3">
-            <!-- Pemilih File Excel KTM Aktif -->
             <form action="{{ route('dashboard') }}" method="GET" class="d-flex align-items-center gap-2">
                 <label class="small text-secondary fw-semibold mb-0">File Aktif:</label>
                 <select name="file" class="form-select form-select-sm"
@@ -158,7 +182,6 @@
         </div>
     </div>
 
-    <!-- Notifikasi Sukses / Error -->
     @if(session('success'))
         <div class="alert alert-success border-0">{{ session('success') }}</div>
     @endif
@@ -222,7 +245,6 @@
 
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body p-4">
-
             <h5 class="fw-bold mb-3">Aktivitas Pengelolaan</h5>
 
             <div class="row g-3">
@@ -272,7 +294,6 @@
                 </div>
 
             </div>
-
         </div>
     </div>
 
@@ -340,7 +361,7 @@
 
 </div>
 
-<!-- Modal Import Excel Langsung dari Dashboard -->
+<!-- Modal Import Excel -->
 <div class="modal fade" id="modalImportExcel" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content border-0">
@@ -374,3 +395,4 @@
 @include('partials.loading-overlay')
 </body>
 </html>
+```
